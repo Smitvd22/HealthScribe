@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# HealthScribe
 
-## Getting Started
+HealthScribe is a Next.js-based health assistant workspace with:
+- authentication (signup/login/OTP/NextAuth),
+- user profile + info capture,
+- symptom and report analysis routes,
+- AI-powered parsing and assistant endpoints.
 
-First, run the development server:
+## Branch analysis summary
+
+Current branch is aligned with `origin/main`, which already contains merged work from `origin/smit`.
+Additional branches currently hold separate feature sets:
+- `origin/naish`: OTP/signup-login focused updates
+- `origin/rd`: UI + API additions
+- `origin/vercelAI`: assistant/chat UI and API additions
+
+For stability, this branch keeps the `origin/main` baseline and fixes compatibility issues so current APIs/build tooling run more reliably.
+
+## Workspace structure
+
+Top-level key areas:
+- `src/app`: Next.js App Router pages and API routes
+- `src/components`: reusable UI and feature components
+- `src/lib`: shared helpers (MongoDB connection, utilities, providers)
+- `src/models`: Mongoose models (`User`, `OTP`, `UserInfo`)
+- `public`: static assets
+
+Important app/API directories:
+- `src/app/api/auth/[...nextauth]`: NextAuth credentials flow
+- `src/app/api/register`, `login`, `check-user`, `send-otp`, `verify-otp`: auth + onboarding
+- `src/app/api/submit-info`, `user-info`: user metadata persistence
+- `src/app/api/parse-prescription`, `parse-test`, `process-medical-data`, `gemini`, `symptoms`: AI/medical processing
+
+## Tech stack
+
+- Next.js 14
+- React 18
+- Tailwind CSS
+- MongoDB + Mongoose
+- NextAuth
+- AI SDK + Gemini/OpenAI route integrations
+
+## Prerequisites
+
+- Node.js 18+ (recommended LTS)
+- npm
+- MongoDB instance
+
+## Environment variables
+
+Create `.env.local` with the values your deployment requires:
+
+- `MONGODB_URI`
+- `NEXTAUTH_SECRET`
+- `JWT_SECRET`
+- `OPENAI_API_KEY`
+- `GOOGLE_API_KEY`
+- `EMAIL_USER`
+- `EMAIL_PASS`
+
+## Getting started
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` – run development server
+- `npm run build` – production build
+- `npm run start` – run production server
+- `npm run lint` – lint with Next.js ESLint rules
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Build may require external network access for Google Fonts during `next build`.
+- Mongo connection utilities are available through both:
+  - `@/lib/mongodb` (primary)
+  - `@/utils/mongodb` (compatibility alias)
